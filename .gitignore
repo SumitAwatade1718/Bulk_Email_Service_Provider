@@ -1,0 +1,21 @@
+# Dependencies
+/vendor/
+
+# Cache and logs
+*.json
+!composer.json
+!composer.lock
+cron_log.txt
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Optional: exclude config with credentials (uncomment if needed)
+# config.php
+# auth_config.php
+# smtp_config.php

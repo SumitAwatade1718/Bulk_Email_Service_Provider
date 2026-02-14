@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/281/281769.png" type="image/x-icon">
+    <title>Bulk Email Service</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="email, marketing, bulk email" name="keywords">
+    <meta content="Professional bulk email marketing services" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" rel="stylesheet">
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/tempusdominus-bootstrap-4/5.1.2/css/tempusdominus-bootstrap-4.min.css"
+        rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #218838;
+            --secondary: #2b9242;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+
+        /* Ensures the form container is centered */
+        .login-section {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            /* Center the form */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            /* Prevents form from touching edges on small screens */
+            overflow-y: auto;
+            /* Allows scrolling if needed */
+        }
+
+        /* Styles for both login and registration forms */
+        .login-form-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            animation: fadeInDown 0.5s;
+            z-index: 10000;
+            margin: auto;
+            /* Ensures centering */
+        }
+
+        .fw-medium {
+            font-weight: 600 !important;
+        }
+
+        .back-to-top {
+            position: fixed;
+            display: none;
+            right: 45px;
+            bottom: 45px;
+            z-index: 99;
+        }
+
+        /*** Spinner ***/
+        #spinner {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .5s ease-out, visibility 0s linear .5s;
+            z-index: 99999;
+        }
+
+        #spinner.show {
+            transition: opacity .5s ease-out, visibility 0s linear 0s;
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /*** Button ***/
+        .btn {
+            font-weight: 600;
+            transition: .5s;
+        }
+
+        .btn.btn-primary,
+        .btn.btn-secondary {
+            color: #FFFFFF;
+        }
+
+        .btn-square {
+            width: 38px;
+            height: 38px;
+        }
+
+        .btn-sm-square {
+            width: 32px;
+            height: 32px;
+        }
+
+        .btn-lg-square {
+            width: 48px;
+            height: 48px;
+        }
+
+        .btn-square,
+        .btn-sm-square,
+        .btn-lg-square {
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: normal;
+        }
+
+        /*** Navbar ***/
+        .top-bar {
+            height: 75px;
+            padding: 0 4rem;
+        }
+
+        .nav-bar {
+            position: relative;
+            padding: 0 4.75rem;
+            transition: .5s;
+            z-index: 9999;
+        }
+
+        .nav-bar.sticky-top {
+            position: sticky;
+            top: 0;
+            padding: 0;
+            z-index: 9999;
+            background: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar .dropdown-toggle::after {
+            border: none;
+            content: "\f107";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .navbar-light .navbar-nav .nav-link {
+            margin-right: 30px;
+            padding: 25px 0;
+            color: var(--dark);
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            outline: none;
+        }
+
+        .navbar-light .navbar-nav .nav-link:hover,
+        .navbar-light .navbar-nav .nav-link.active {
+            color: var(--primary);
+        }
+
+        @media (max-width: 991.98px) {
+            .nav-bar {
+                padding: 0;
+            }
+
+            .navbar-light .navbar-nav .nav-link {
+                margin-right: 0;
+                padding: 10px 0;
+            }
+
+            .navbar-light .navbar-nav {
+                margin-top: 1rem;
+                padding-top: 1rem;
+                border-top: 1px solid #EEEEEE;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .navbar .nav-item .dropdown-menu {
+                display: block;
+                border: none;
+                margin-top: 0;
+                top: 150%;
+                opacity: 0;
+                visibility: hidden;
+                transition: .5s;
+            }
+
+            .navbar .nav-item:hover .dropdown-menu {
+                top: 100%;
+                visibility: visible;
+                transition: .5s;
+                opacity: 1;
+            }
+        }
+
+        /*** Header ***/
+        .header-carousel .container,
+        .page-header .container {
+            position: relative;
+            padding: 45px 0 45px 35px;
+            border-left: 15px solid #FFFFFF;
+        }
+
+        .header-carousel .container::before,
+        .header-carousel .container::after,
+        .page-header .container::before,
+        .page-header .container::after {
+            position: absolute;
+            content: "";
+            top: 0;
+            left: 0;
+            width: 100px;
+            height: 15px;
+            background: #FFFFFF;
+        }
+
+        .header-carousel .container::after,
+        .page-header .container::after {
+            top: 100%;
+            margin-top: -15px;
+        }
+
+        /* Full screen carousel images */
+        .header-carousel .owl-carousel-item {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .header-carousel .owl-carousel-item img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        @media (max-width: 768px) {
+            .header-carousel .owl-carousel-item {
+                height: 100vh;
+                min-height: 100vh;
+            }
+
+            .header-carousel .owl-carousel-item img {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+            }
+
+            .header-carousel .owl-carousel-item h5,
+            .header-carousel .owl-carousel-item p {
+                font-size: 14px !important;
+                font-weight: 400 !important;
+            }
+
+            .header-carousel .owl-carousel-item h1 {
+                font-size: 30px;
+                font-weight: 600;
+            }
+        }
+
+        .header-carousel .owl-nav {
+            position: absolute;
+            top: 50%;
+            right: 8%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-carousel .owl-nav .owl-prev,
+        .header-carousel .owl-nav .owl-next {
+            margin: 7px 0;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            background: transparent;
+            border: 1px solid #FFFFFF;
+            border-radius: 45px;
+            font-size: 22px;
+            transition: .5s;
+        }
+
+        .header-carousel .owl-nav .owl-prev:hover,
+        .header-carousel .owl-nav .owl-next:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, .4), rgba(0, 0, 0, .4)), url(../img/bg.jpg) center center no-repeat;
+            background-size: cover;
+        }
+
+        .breadcrumb-item+.breadcrumb-item::before {
+            color: var(--light);
+        }
+
+        /*** Facts ***/
+        .fact {
+            background: linear-gradient(rgba(0, 0, 0, .4), rgba(0, 0, 0, .4)), url(../img/bg.jpg) center center no-repeat;
+            background-size: cover;
+        }
+
+        /*** Service ***/
+        .service-item-top img {
+            transition: .5s;
+        }
+
+        .service-item-top:hover img {
+            transform: scale(1.1);
+        }
+
+        .service-carousel .owl-dots {
+            margin-top: 24px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .service-carousel .owl-dot {
+            position: relative;
+            display: inline-block;
+            margin: 0 5px;
+            width: 15px;
+            height: 15px;
+            background: var(--primary);
+            border: 5px solid var(--light);
+            transition: .5s;
+        }
+
+        .service-carousel .owl-dot.active {
+            background: var(--light);
+            border-color: var(--primary);
+        }
+
+        /*** Video ***/
+        .video {
+            position: relative;
+            padding: 8rem 0 12rem 0;
+            background: linear-gradient(rgba(0, 0, 0, .4), rgba(0, 0, 0, .4)), url(https://images.pexels.com/photos/590041/pexels-photo-590041.jpeg) center center no-repeat;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .video h3 {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .btn-play {
+            position: relative;
+            box-sizing: content-box;
+            display: block;
+            width: 32px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            outline: none;
+            padding: 18px 20px 18px 28px;
+            margin-bottom: 4rem;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+        }
+
+        .btn-play:before {
+            content: "";
+            position: absolute;
+            z-index: 0;
+            left: 50%;
+            top: 50%;
+            transform: translateX(-50%) translateY(-50%);
+            display: block;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: pulse-border 1500ms ease-out infinite;
+        }
+
+        .btn-play:after {
+            content: "";
+            position: absolute;
+            z-index: 1;
+            left: 50%;
+            top: 50%;
+            transform: translateX(-50%) translateY(-50%);
+            display: block;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            transition: all 200ms;
+        }
+
+        .btn-play span {
+            display: block;
+            position: relative;
+            z-index: 3;
+            width: 0;
+            height: 0;
+            border-left: 32px solid white;
+            border-top: 22px solid transparent;
+            border-bottom: 22px solid transparent;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes pulse-border {
+            0% {
+                transform: translateX(-50%) translateY(-50%) translateZ(0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateX(-50%) translateY(-50%) translateZ(0) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        #videoModal {
+            z-index: 99999;
+        }
+
+        #videoModal .modal-dialog {
+            position: relative;
+            max-width: 800px;
+            margin: 60px auto 0 auto;
+        }
+
+        #videoModal .modal-body {
+            position: relative;
+            padding: 0px;
+        }
+
+        #videoModal .close {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            right: 0px;
+            top: -30px;
+            z-index: 999;
+            font-size: 30px;
+            font-weight: normal;
+            color: #FFFFFF;
+            background: #000000;
+            opacity: 1;
+        }
+
+
+        /*** Testimonial ***/
+        /* .testimonial-carousel .owl-item .testimonial-text,
+        .testimonial-carousel .owl-item.center .testimonial-text * {
+            position: relative;
+            transition: .5s;
+        }
+
+        .testimonial-carousel .owl-item.center .testimonial-text {
+            background: var(--primary) !important;
+        }
+
+        .testimonial-carousel .owl-item.center .testimonial-text * {
+            color: #FFFFFF !important;
+        }
+
+        .testimonial-carousel .owl-item .testimonial-text::after {
+            position: absolute;
+            content: "";
+            width: 0;
+            height: 0;
+            left: 50%;
+            bottom: -30px;
+            transform: translateX(-50%);
+            border: 15px solid;
+            border-color: var(--light) transparent transparent transparent;
+            transition: .5s;
+        }
+
+        .testimonial-carousel .owl-item.center .testimonial-text::after {
+            border-color: var(--primary) transparent transparent transparent;
+        }
+
+        .testimonial-carousel .owl-nav {
+            position: absolute;
+            width: 350px;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: space-between;
+            opacity: 0;
+            transition: .5s;
+            z-index: 1;
+        }
+
+        .testimonial-carousel:hover .owl-nav {
+            width: 300px;
+            opacity: 1;
+        }
+
+        .testimonial-carousel .owl-nav .owl-prev,
+        .testimonial-carousel .owl-nav .owl-next {
+            font-size: 30px;
+            color: var(--primary);
+        }
+
+        .testimonial-carousel .owl-nav .owl-prev:hover,
+        .testimonial-carousel .owl-nav .owl-next:hover {
+            color: var(--dark);
+        } */
+        .contact {
+            width: 100%;
+            height: 700px;
+            margin-bottom: 100px !important;
+            padding: 50px 0;
+            gap: 250px;
+        }
+    
+
+        .contact-form {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-form form {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-form label {
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form .form-control {
+            border: 1px solid #ced4da;
+            border-radius: 10px;
+            padding: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .contact-form .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(33, 136, 56, 0.25);
+        }
+
+        .map-container {
+            height: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 450px;
+            border: 0;
+        }
+
+        /*** Footer ***/
+        .section-before-footer {
+            margin-bottom: 50px;
+            margin-top: 80px;
+            padding: 50px 0;
+        }
+        .footer {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #3498db;
+            border-radius: 2px;
+        }
+
+        .btn-social {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-social:hover {
+            background: #3498db;
+            transform: translateY(-3px);
+            border-color: #3498db;
+        }
+
+        .btn-social i {
+            font-size: 1.2rem;
+        }
+
+        /* .link-hover {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 5px 0;
+            display: block;
+        }
+
+        .link-hover:hover {
+            color: #3498db;
+            transform: translateX(10px);
+        } */ 
+
+        .link-hover {
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .link-hover::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #ffffff;
+            transition: width 0.3s ease;
+        }
+
+        .link-hover:hover {
+            color: #ffffff !important;
+        }
+
+        .link-hover:hover::after {
+            width: 100%;
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-links {
+                margin-bottom: 30px;
+            }
+            
+            .footer-heading::after {
+                width: 40px;
+                bottom: -8px;
+            }
+        }
+
+        .text-primary {
+            color: #3498db !important;
+        }
+
+        .opacity-75 {
+            opacity: 0.75;
+        }
+
+        /* Message Alert Styles */
+        .alert-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 11000;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .alert-box {
+            max-width: 800px;
+            width: 100%;
+            animation: slideDown 0.5s ease-out;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            pointer-events: auto;
+            z-index: 12000;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .alert-box .btn-close {
+            padding: 0.75rem 1rem;
+        }
+
+        /* Existing CSS with some improvements */
+        :root {
+            --primary: #218838;
+            --secondary: #2b9242;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --danger: #dc3545;
+            --success: #28a745;
+        }
+
+        /* Add to existing .fw-medium class */
+        .fw-medium {
+            font-weight: 600 !important;
+        }
+
+        /* Add to existing back-to-top styles */
+        .back-to-top {
+            position: fixed;
+            display: none;
+            right: 45px;
+            bottom: 45px;
+            z-index: 99;
+        }
+
+        /* Add smooth transition for navbar when alerts are present */
+        .nav-bar {
+            transition: top 0.3s ease;
+        }
+
+        /* Adjust top-bar position when alerts are present */
+        .has-alert .top-bar {
+            margin-top: 60px;
+        }
+
+        .has-alert .nav-bar.sticky-top {
+            top: 60px;
+        }
+
+        /* Add to existing spinner styles */
+        #spinner {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .5s ease-out, visibility 0s linear .5s;
+            z-index: 1000;
+        }
+
+        #spinner.show {
+            transition: opacity .5s ease-out, visibility 0s linear 0s;
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Add to existing button styles */
+        .btn {
+            font-weight: 600;
+            transition: .5s;
+        }
+
+        .btn.btn-primary,
+        .btn.btn-secondary {
+            color: #FFFFFF;
+        }
+
+        /* Add to existing form control styles */
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(33, 136, 56, 0.25);
+        }
+
+        /* Add to existing login modal styles */
+        .login-section {
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+
+        }
+
+        .login-form-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeInDown 0.5s;
+            z-index: 10000;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Add responsive adjustments */
+        @media (max-width: 768px) {
+            .alert-box {
+                width: 95%;
+            }
+
+            .has-alert .top-bar {
+                margin-top: 50px;
+            }
+
+            .has-alert .nav-bar.sticky-top {
+                top: 50px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .alert-box {
+                padding: 10px 15px;
+            }
+
+            .alert-box .btn-close {
+                padding: 0.5rem;
+            }
+        }
+
+        /* Custom styles for email service */
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .login-section {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-form-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            /* padding: 3rem; */
+            width: 100%;
+            max-width: 450px;
+            animation: fadeInDown 0.5s;
+            z-index: 10000;
+            margin: 2rem auto;
+            padding: 20px;
+            border-radius: 5px;
+            position: relative;
+        }
+
+        .user-info {
+            display: none;
+            color: white;
+            margin-left: 15px;
+        }
+
+        .map-container {
+            position: relative;
+            overflow: hidden;
+            padding-top: 56.25%;
+            /* 16:9 Aspect Ratio */
+        }
+
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Animation for stats */
+        .counter-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Alert Container -->
+    <div class="alert-container" id="alert-container"></div>
+    <!-- Spinner Start -->
+    <div id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+
+    <!-- Topbar Start -->
+    <div class="container-fluid bg-light d-none d-lg-block">
+        <div class="row align-items-center top-bar">
+            <div class="col-lg-3 col-md-12 text-center text-lg-start">
+                <a href="" class="navbar-brand m-0 p-0">
+                    <h1 class="text-primary m-0">Bulk Email Service</h1>
+                </a>
+            </div>
+            <div class="col-lg-9 col-md-12 text-end">
+                <div class="h-100 d-inline-flex align-items-center me-4">
+                    <i class="fa fa-map-marker-alt text-primary me-2"></i>
+                    <p class="m-0">Pandharpur, Maharashtra</p>
+                </div>
+                <div class="h-100 d-inline-flex align-items-center me-4">
+                    <i class="far fa-envelope-open text-primary me-2"></i>
+                    <p class="m-0">bulkemailservice1@gmail.com</p>
+
+                </div>
+                <div class="h-100 d-inline-flex align-items-center">
+                    <a class="btn btn-sm-square bg-white text-primary me-1" href=""><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-sm-square bg-white text-primary me-1" href=""><i class="fab fa-twitter"></i></a>
+                    <a class="btn btn-sm-square bg-white text-primary me-1" href=""><i
+                            class="fab fa-linkedin-in"></i></a>
+                    <a class="btn btn-sm-square bg-white text-primary me-0" href=""><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+
+    <!-- Navbar Start -->
+    <div class="container-fluid nav-bar bg-light">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white p-3 py-lg-0 px-lg-4">
+            <a href="" class="navbar-brand d-flex align-items-center m-0 p-0 d-lg-none">
+                <h1 class="text-primary m-0">Bulk Email</h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="fa fa-bars"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav me-auto">
+                    <a href="#home" class="nav-item nav-link active">Home</a>
+                    <a href="#about" class="nav-item nav-link">About</a>
+                    <a href="#services" class="nav-item nav-link">Services</a>
+                    <a href="#contact" class="nav-item nav-link">Contact</a>
+                    <a href="a.php" class="nav-item nav-link" id="email-management-link" style="display: none;">
+                        <i class="fas fa-envelope-open-text me-1"></i>Email Management
+                    </a>
+                </div>
+                <div class="user-info" id="user-info">
+                    <i class="fas fa-user-circle me-2"></i>
+                    <span id="username-display" style="color: rgb(49, 49, 52);"></span>
+
+                    <button class="btn btn-sm btn-outline-primary ms-2" id="logout-button">Logout</button>
+                </div>
+                <button class="btn btn-outline-primary ms-lg-3" id="login-button">
+                    <i class="fas fa-sign-in-alt me-2"></i>Login
+                </button>
+            </div>
+        </nav>
+    </div>
+    <!-- Navbar End -->
+
+
+    <!-- Carousel Start -->
+    <div class="container-fluid p-0 mb-5" id="home">
+        <div class="owl-carousel header-carousel position-relative">
+            <div class="owl-carousel-item position-relative">
+                <img src="https://images.pexels.com/photos/3184287/pexels-photo-3184287.jpeg"
+                    alt="Email Marketing">
+                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center"
+                    style="background: rgba(0, 0, 0, .4);">
+                    <div class="container">
+                        <div class="row justify-content-start">
+                            <div class="col-10 col-lg-8">
+                                <h5 class="text-white text-uppercase mb-3 animated slideInDown">Bulk Email Solutions
+                                </h5>
+                                <h1 class="display-3 text-white animated slideInDown mb-4">Professional Email Marketing
+                                </h1>
+                                <p class="fs-5 fw-medium text-white mb-4 pb-2">Powerful tools for effective
+                                    communication with your audience through email campaigns.</p>
+                                <a href="#services"
+                                    class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft">Our Services</a>
+                                <a href="#contact" class="btn btn-secondary py-md-3 px-md-5 animated slideInRight">Get
+                                    Started</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="owl-carousel-item position-relative">
+                <img src="https://images.pexels.com/photos/3568518/pexels-photo-3568518.jpeg"
+                    alt="Analytics Dashboard">
+                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center"
+                    style="background: rgba(0, 0, 0, .4);">
+                    <div class="container">
+                        <div class="row justify-content-start">
+                            <div class="col-10 col-lg-8">
+                                <h5 class="text-white text-uppercase mb-3 animated slideInDown">Advanced Analytics</h5>
+                                <h1 class="display-3 text-white animated slideInDown mb-4">Track Your Campaign
+                                    Performance</h1>
+                                <p class="fs-5 fw-medium text-white mb-4 pb-2">Real-time analytics to measure open
+                                    rates, click-through rates, and conversions.</p>
+                                <a href="#services"
+                                    class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft">Learn More</a>
+                                <a href="#contact" class="btn btn-secondary py-md-3 px-md-5 animated slideInRight">View
+                                    Demo</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="owl-carousel-item position-relative">
+                <img src="https://images.pexels.com/photos/270637/pexels-photo-270637.jpeg"
+                    alt="Analytics Dashboard">
+                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center"
+                    style="background: rgba(0, 0, 0, .4);">
+                    <div class="container">
+                        <div class="row justify-content-start">
+                            <div class="col-10 col-lg-8">
+                                <h5 class="text-white text-uppercase mb-3 animated slideInDown">Advanced Analytics</h5>
+                                <h1 class="display-3 text-white animated slideInDown mb-4">Track Your Campaign
+                                    Performance</h1>
+                                <p class="fs-5 fw-medium text-white mb-4 pb-2">Real-time analytics to measure open
+                                    rates, click-through rates, and conversions.</p>
+                                <a href="#services"
+                                    class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft">Learn More</a>
+                                <a href="#contact" class="btn btn-secondary py-md-3 px-md-5 animated slideInRight">View
+                                    Demo</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    <!-- Carousel End -->
+
+
+    <!-- Service Start -->
+    <div class="container-xxl py-5" id="services">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 service-item-top wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="overflow-hidden">
+                        <img class="img-fluid w-100 h-100"
+                            src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg"
+                            alt="Bulk Email Marketing">
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between bg-light p-4">
+                        <h5 class="text-truncate me-3 mb-0">Bulk Email Marketing</h5>
+                        <a class="btn btn-square btn-outline-primary border-2 border-white flex-shrink-0" href=""><i
+                                class="fa fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 service-item-top wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="overflow-hidden">
+                        <img class="img-fluid w-100 h-100"
+                            src="https://images.pexels.com/photos/590041/pexels-photo-590041.jpeg"
+                            alt="Campaign Analytics">
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between bg-light p-4">
+                        <h5 class="text-truncate me-3 mb-0">Campaign Analytics</h5>
+                        <a class="btn btn-square btn-outline-primary border-2 border-white flex-shrink-0" href=""><i
+                                class="fa fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 service-item-top wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="overflow-hidden">
+                        <img class="img-fluid w-100 h-100"
+                            src="https://images.pexels.com/photos/60504/security-protection-anti-virus-software-60504.jpeg"
+                            alt="Email Security">
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between bg-light p-4">
+                        <h5 class="text-truncate me-3 mb-0">Email Security</h5>
+                        <a class="btn btn-square btn-outline-primary border-2 border-white flex-shrink-0" href=""><i
+                                class="fa fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Service End -->
+
+
+    <!-- About Start -->
+    <div class="container-xxl py-5" id="about">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <h6 class="text-secondary text-uppercase">About Us</h6>
+                    <h1 class="mb-4">Professional Email Marketing Services</h1>
+                    <p class="mb-4">We specialize in providing professional email marketing solutions for businesses of
+                        all sizes. Our platform offers high deliverability rates, advanced analytics, and seamless
+                        integration with popular marketing tools.</p>
+                    <p class="fw-medium text-primary"><i class="fa fa-check text-success me-3"></i>Secure & Reliable
+                        Email Delivery</p>
+                    <p class="fw-medium text-primary"><i class="fa fa-check text-success me-3"></i>24/7 Customer Support
+                    </p>
+                    <p class="fw-medium text-primary"><i class="fa fa-check text-success me-3"></i>Advanced Campaign
+                        Analytics</p>
+                    <div class="bg-primary d-flex align-items-center p-4 mt-5">
+                        <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-white"
+                            style="width: 60px; height: 60px;">
+                            <i class="fa fa-envelope fa-2x text-primary"></i>
+                        </div>
+                        <div class="ms-3">
+                            <p class="fs-5 fw-medium mb-2 text-white">Need Help?</p>
+                            <h3 class="m-0 text-white">+91 8767102098</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 pt-4" style="min-height: 500px;">
+                    <div class="position-relative h-100 wow fadeInUp" data-wow-delay="0.5s">
+                        <img class="position-absolute img-fluid w-100 h-100"
+                            src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg"
+                            style="object-fit: cover; padding: 0 0 50px 100px;" alt="Our Team">
+                        <img class="position-absolute start-0 bottom-0 img-fluid bg-white pt-2 pe-2 w-50 h-50"
+                            src="https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg"
+                            style="object-fit: cover;" alt="Analytics Dashboard">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- About End -->
+
+
+    <!-- Fact Start -->
+    <!-- <div class="container-fluid fact bg-dark my-5 py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.1s">
+                    <i class="fa fa-envelope-open fa-2x text-white mb-3"></i>
+                    <h2 class="text-white mb-2 counter-value" data-toggle="counter-up">500</h2>
+                    <p class="text-white mb-0">Emails Sent Daily</p>
+                </div>
+                <div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.3s">
+                    <i class="fa fa-users fa-2x text-white mb-3"></i>
+                    <h2 class="text-white mb-2 counter-value" data-toggle="counter-up">5,000</h2>
+                    <p class="text-white mb-0">Send Email Till date</p>
+                </div>
+                <div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.5s">
+                    <i class="fa fa-check-circle fa-2x text-white mb-3"></i>
+                    <h2 class="text-white mb-2 counter-value" data-toggle="counter-up">100</h2>
+                    <p class="text-white mb-0">Delivery Rate</p>
+                </div>
+                <div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.7s">
+                    <i class="fa fa-clock fa-2x text-white mb-3"></i>
+                    <h2 class="text-white mb-2">24/7</h2>
+                    <p class="text-white mb-0">Support Available</p>
+                </div>
+            </div>
+        </div>
+    </div> -->
+    <!-- Fact End -->
+
+
+    <!-- Service Start -->
+    <div class="container-fluid py-5 px-4 px-lg-0">
+        <div class="row g-0">
+            <div class="col-lg-3 d-none d-lg-flex">
+                <div class="d-flex align-items-center justify-content-center bg-primary w-100 h-100">
+                    <h1 class="display-3 text-white m-0" style="transform: rotate(-90deg);">1 Year Experience</h1>
+                </div>
+            </div>
+            <div class="col-md-12 col-lg-9">
+                <div class="ms-lg-5 ps-lg-5">
+                    <div class="text-center text-lg-start wow fadeInUp" data-wow-delay="0.1s">
+                        <h6 class="text-secondary text-uppercase">Our Services</h6>
+                        <h1 class="mb-5">Explore Our Email Services</h1>
+                    </div>
+                    <div class="owl-carousel service-carousel position-relative wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="bg-light p-4">
+                            <div class="d-flex align-items-center justify-content-center border border-5 border-white mb-4"
+                                style="width: 75px; height: 75px;">
+                                <i class="fas fa-envelope fa-2x text-primary"></i>
+                            </div>
+                            <h4 class="mb-3">Bulk Email Marketing</h4>
+                            <p>Send professional email campaigns to thousands of recipients with high deliverability
+                                rates.</p>
+                            <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>High
+                                Deliverability</p>
+                            <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Custom
+                                Templates</p>
+                            <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>List
+                                Management</p>
+                            <a href="" class="btn bg-white text-primary w-100 mt-2">Read More<i
+                                    class="fa fa-arrow-right text-secondary ms-2"></i></a>
+                        </div>
+                        <div class="bg-light p-4">
+                            <div class="d-flex align-items-center justify-content-center border border-5 border-white mb-4"
+                                style="width: 75px; height: 75px;">
+                                <i class="fas fa-chart-line fa-2x text-primary"></i>
+                            </div>
+                            <h4 class="mb-3">Campaign Analytics</h4>
+                            <p>Track your email performance with real-time analytics and detailed reports.</p>
+                            <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Open Rate
+                                Tracking</p>
+                            <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Click
+                                Monitoring</p>
+                            <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Conversion
+                                Analysis</p>
+                            <a href="" class="btn bg-white text-primary w-100 mt-2">Read More<i
+                                    class="fa fa-arrow-right text-secondary ms-2"></i></a>
+                        </div>
+                        <div class="bg-light p-4">
+                            <div class="d-flex align-items-center justify-content-center border border-5 border-white mb-4"
+                                style="width: 75px; height: 75px;">
+                                <i class="fas fa-shield-alt fa-2x text-primary"></i>
+                            </div>
+                            <h4 class="mb-3">Email Security</h4>
+                            <p>Protect your email campaigns with advanced security and spam protection.</p>
+                            <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Spam
+                                Protection</p>
+                            <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Data
+                                Encryption</p>
+                            <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Compliance
+                                Tools</p>
+                            <a href="" class="btn bg-white text-primary w-100 mt-2">Read More<i
+                                    class="fa fa-arrow-right text-secondary ms-2"></i></a>
+                        </div>
+                        <div class="bg-light p-4">
+                            <div class="d-flex align-items-center justify-content-center border border-5 border-white mb-4"
+                                style="width: 75px; height: 75px;">
+                                <i class="fas fa-users fa-2x text-primary"></i>
+                            </div>
+                            <h4 class="mb-3">Subscriber Management</h4>
+                            <p>Easily manage your email lists with advanced segmentation tools.</p>
+                            <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>List
+                                Segmentation</p>
+                            <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Opt-in
+                                Management</p>
+                            <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Automated
+                                Cleanup</p>
+                            <a href="" class="btn bg-white text-primary w-100 mt-2">Read More<i
+                                    class="fa fa-arrow-right text-secondary ms-2"></i></a>
+                        </div>
+                        <div class="bg-light p-4">
+                            <div class="d-flex align-items-center justify-content-center border border-5 border-white mb-4"
+                                style="width: 75px; height: 75px;">
+                                <i class="fas fa-magic fa-2x text-primary"></i>
+                            </div>
+                            <h4 class="mb-3">Template Design</h4>
+                            <p>Beautiful, responsive email templates designed to maximize engagement.</p>
+                            <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Custom
+                                Designs</p>
+                            <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Mobile
+                                Responsive</p>
+                            <p class="text-primary fw-medium"><i class="fa fa-check text-success me-2"></i>Drag & Drop
+                                Editor</p>
+                            <a href="" class="btn bg-white text-primary w-100 mt-2">Read More<i
+                                    class="fa fa-arrow-right text-secondary ms-2"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Service End -->
+
+    <!-- Video Section Start -->
+    <div class="container-fluid my-5 px-0">
+        <div class="video wow fadeInUp" data-wow-delay="0.1s">
+            <button type="button" class="btn-play" data-bs-toggle="modal"
+                data-src="bulkemail2.mp4" data-bs-target="#videoModal">
+                <span></span>
+            </button>
+            <h1 class="text-white mb-4">Email Marketing Platform</h1>
+            <h3 class="text-white mb-0">Start Your Campaign Today</h3>
+        </div>
+        <div class="container position-relative wow fadeInUp booking-section" data-wow-delay="0.1s">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="bg-light text-center p-5">
+                        <h1 class="mb-4">Get Started Now</h1>
+                        <form action="process_request.php" method="POST" id="getStartedForm">
+                            <div class="row g-3">
+                                <div class="col-12 col-sm-6">
+                                    <input type="text" class="form-control border-0" name="name" placeholder="Your Name"
+                                        style="height: 55px;" required>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <input type="email" class="form-control border-0" name="email" placeholder="Your Email"
+                                        style="height: 55px;" required>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <select class="form-select border-0" name="service" style="height: 55px;" required>
+                                        <option value="">Select Service</option>
+                                        <option value="Bulk Email Marketing">Bulk Email Marketing</option>
+                                        <option value="Campaign Analytics">Campaign Analytics</option>
+                                        <option value="Email Security">Email Security</option>
+                                        <option value="Template Design">Template Design</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <div class="date" id="date1" data-target-input="nearest">
+                                        <input type="date" class="form-control border-0" name="request_date"
+                                            placeholder="Request Date" style="height: 55px;" required>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <textarea class="form-control border-0" name="requirements"
+                                        placeholder="Special Requirements" rows="4" required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button class="btn btn-primary w-100 py-3" type="submit">Submit Request</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Video Section End -->
+
+    <!-- Video Modal -->
+    <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content rounded-0">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">How Our Email Service Works</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Video element for local playback -->
+                    <video id="localVideo" width="100%" controls>
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonial Start -->
+    <!-- <div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container">
+        <div class="text-center">
+            <h6 class="text-secondary text-uppercase">Testimonials</h6>
+            <h1 class="mb-5">What Our Clients Say</h1>
+        </div>
+        <div class="owl-carousel testimonial-carousel position-relative">
+            <div class="testimonial-item text-center">
+                <div class="testimonial-text bg-light text-center p-4 mb-4">
+                    <p class="mb-0">This email service has transformed our marketing efforts. The deliverability rates are exceptional and the analytics are incredibly detailed.</p>
+                </div>
+                <img class="bg-light rounded-circle p-2 mx-auto mb-2" src="https://randomuser.me/api/portraits/men/32.jpg" style="width: 80px; height: 80px;">
+                <div class="mb-2">
+                    <small class="fa fa-star text-secondary"></small>
+                    <small class="fa fa-star text-secondary"></small>
+                    <small class="fa fa-star text-secondary"></small>
+                    <small class="fa fa-star text-secondary"></small>
+                    <small class="fa fa-star text-secondary"></small>
+                </div>
+                <h5 class="mb-1"> Dr S.V.Pingale</h5>
+                <p class="m-0">Head of Department(CSE,SKNSCOE)</p>
+            </div>
+            <div class="testimonial-item text-center">
+                <div class="testimonial-text bg-light text-center p-4 mb-4">
+                    <p class="mb-0">The template designer is so easy to use and the support team is always available when we need help. Highly recommended!</p>
+                </div>
+                <img class="bg-light rounded-circle p-2 mx-auto mb-2" src="https://randomuser.me/api/portraits/men/99.jpg" style="width: 80px; height: 80px;">
+                <div class="mb-2">
+                    <small class="fa fa-star text-secondary"></small>
+                    <small class="fa fa-star text-secondary"></small>
+                    <small class="fa fa-star text-secondary"></small>
+                    <small class="fa fa-star text-secondary"></small>
+                    <small class="fa fa-star text-secondary"></small>
+                </div>
+                <h5 class="mb-1">Dr Rahul Jankar</h5>
+                <p class="m-0">Principle, SMVS College ,shivane</p>
+            </div>
+            <div class="testimonial-item text-center">
+                <div class="testimonial-text bg-light text-center p-4 mb-4">
+                    <p class="mb-0">We've tried many email services but none compare to the deliverability and features of this platform. Our open rates have doubled!</p>
+                </div>
+                <img class="bg-light rounded-circle p-2 mx-auto mb-2" src="https://randomuser.me/api/portraits/men/75.jpg" style="width: 80px; height: 80px;">
+                <div class="mb-2">
+                    <small class="fa fa-star text-secondary"></small>
+                    <small class="fa fa-star text-secondary"></small>
+                    <small class="fa fa-star text-secondary"></small>
+                    <small class="fa fa-star text-secondary"></small>
+                    <small class="fa fa-star text-secondary"></small>
+                </div>
+                <h5 class="mb-1">Dr kalish karande</h5>
+                <p class="m-0">Principle,SKNSCOE</p>
+            </div>
+        </div>
+    </div>
+</div> -->
+    <!-- Testimonial End -->
+
+    <!-- Contact Section -->
+   <div class="contact">
+    <section id="contact" class="section-padding bg-light wow fadeIn" data-wow-delay="0.3s">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Contact Us</h2>
+                <p class="lead">Get in touch with our team for any inquiries</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="contact-form">
+                        <form action="sm1.php" method="POST">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="name" name="name" placeholder="Enter your full name"
+                                    required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email address</label>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email"
+                                    required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject</label>
+                                <input type="text" class="form-control" id="subject" name="subject" placeholder="Enter subject"
+                                    required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control" id="message" name="message" rows="5"
+                                    placeholder="Write your message here" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-paper-plane me-2"></i>Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="map-container">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3801.954183547188!2d75.28063237386006!3d17.652328883280674!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc419b7895bbf7b%3A0xa73c82a9b0e9594f!2sSKN%20SINHGAD%20COLLEGE%20OF%20ENGINEERING%2C%20KORTI%2C%20PANDHARPUR!5e0!3m2!1sen!2sin!4v1738572725203!5m2!1sen!2sin"
+                            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+   </div>
+
+    <!-- Footer -->
+    
+<footer style="background: linear-gradient(135deg, #2c3e50, #34495e);" class="wow fadeIn" data-wow-delay="0.4s">
+    <div class="container py-5">
+        <div class="row g-5">
+            <!-- Company Info Column -->
+            <div class="col-lg-4 col-md-6">
+                <div class="footer-links pe-lg-5">
+                    <h4 class="text-white mb-4 position-relative footer-heading">Bulk Email Service</h4>
+                    <p class="text-light opacity-75 mb-4">Professional email solutions for modern businesses. We help you connect with your audience effectively through powerful email marketing tools.</p>
+                    <div class="social-links d-flex gap-3">
+                        <a href="#" class="btn btn-social btn-lg btn-light btn-hover"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="btn btn-social btn-lg btn-light btn-hover"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="btn btn-social btn-lg btn-light btn-hover"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="btn btn-social btn-lg btn-light btn-hover"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Links Column -->
+            <div class="col-lg-2 col-md-6">
+                <div class="footer-links">
+                    <h4 class="text-white mb-4 position-relative footer-heading">Quick Links</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="d-inline-block text-light link-hover py-1">Home</a></li>
+                        <li><a href="#about" class="d-inline-block text-light link-hover py-1">About</a></li>
+                        <li><a href="#services" class="d-inline-block text-light link-hover py-1">Services</a></li>
+                        <li><a href="#contact" class="d-inline-block text-light link-hover py-1">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Services Column -->
+            <div class="col-lg-3 col-md-6">
+                <div class="footer-links">
+                    <h4 class="text-white mb-4 position-relative footer-heading">Services</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="d-inline-block text-light link-hover py-1">Bulk Email Marketing</a></li>
+                        <li><a href="#" class="d-inline-block text-light link-hover py-1">Campaign Analytics</a></li>
+                        <li><a href="#" class="d-inline-block text-light link-hover py-1">Email Templates</a></li>
+                        <li><a href="#" class="d-inline-block text-light link-hover py-1">List Management</a></li>
+                        <li><a href="#" class="d-inline-block text-light link-hover py-1">Email Security</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Contact Info Column -->
+            <div class="col-lg-3 col-md-6">
+                <div class="footer-links">
+                    <h4 class="text-white mb-4 position-relative footer-heading">Contact Info</h4>
+                    <ul class="list-unstyled text-light">
+                        <li class="mb-3 d-flex align-items-center">
+                            <i class="fas fa-map-marker-alt me-3 fa-lg text-primary"></i>
+                            Pandharpur, Maharashtra
+                        </li>
+                        <li class="mb-3 d-flex align-items-center">
+                            <i class="fas fa-envelope me-3 fa-lg text-primary"></i>
+                            vaishnavipadgal@gmail.com
+                        </li>
+                        <li class="mb-3 d-flex align-items-center">
+                            <i class="fas fa-envelope me-3 fa-lg text-primary"></i>
+                            awatadesumit1718@gmail.com
+                        </li>
+                        <li class="mb-3 d-flex align-items-center">
+                            <i class="fas fa-envelope me-3 fa-lg text-primary"></i>
+                            kavadeakanksha@gmail.com
+                        </li>
+                        <li class="mb-3 d-flex align-items-center">
+                            <i class="fas fa-phone-alt me-3 fa-lg text-primary"></i>
+                            +91 9764311221
+                        </li>
+                        <li class="d-flex align-items-center">
+                            <i class="fas fa-phone-alt me-3 fa-lg text-primary"></i>
+                            +91 8767102098
+                        </li>
+                        <!-- <li style="gap: 5px;" class="d-flex align-items-center">
+                            <i class="fas fa-phone-alt me-3 fa-lg text-primary"></i>
+                            +91 9764311221
+                        </li> -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright Section -->
+        <div class="copyright text-center mt-5 pt-4 border-top border-secondary">
+            <p class="mb-0 text-light opacity-75">&copy; 2024 Bulk Email Service. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+    
+
+    <!-- Back to top button -->
+    <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- Login Section -->
+    <section action="login.php" method="POST" class="login-section" id="login-model">
+        <div class="login-form-container">
+            <button type="button" class="btn-close float-end" id="close-login"></button>
+            <h2>Login</h2>
+            <form id="login-form">
+                <div class="mb-3">
+                    <label for="login-email" class="form-label">Email Address</label>
+                    <input type="email" class="form-control" id="login-email" placeholder="Enter your email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="login-password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="login-password" placeholder="Enter your password"
+                        required>
+                </div>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="remember-me">
+                    <label class="form-check-label" for="remember-me">Remember me</label>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+                <div class="mt-3 text-center">
+                    <p class="text-muted"><a href="send_otp.php" class="text-decoration-none">Forgot Password?</a></p>
+                    <p class="text-muted">Don't have an account? <a href="#" class="text-decoration-none"
+                            id="show-register">Register Here</a></p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section action="register.php" method="POST" class="login-section" id="register-model">
+        <div class="login-form-container">
+            <button type="button" class="btn-close float-end" id="close-register"></button>
+            <h2>Register</h2>
+            <form id="register-form">
+                <div class="mb-3">
+                    <label for="register-name" class="form-label">Full Name</label>
+                    <input type="text" class="form-control" id="register-name" placeholder="Enter your full name"
+                        required>
+                </div>
+                <div class="mb-3">
+                    <label for="register-email" class="form-label">Email Address</label>
+                    <input type="email" class="form-control" id="register-email" placeholder="Enter your email"
+                        required>
+                </div>
+                <div class="mb-3">
+                    <label for="register-password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="register-password" placeholder="Create a password"
+                        required>
+                </div>
+                <div class="mb-3">
+                    <label for="register-confirm-password" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="register-confirm-password"
+                        placeholder="Confirm your password" required>
+                </div>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="terms-agree" required>
+                    <label class="form-check-label" for="terms-agree">I agree to the <a href="#"
+                            class="text-decoration-none">Terms & Conditions</a></label>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Register</button>
+                <div class="mt-3 text-center">
+                    <p class="text-muted">Already have an account? <a href="#" class="text-decoration-none"
+                            id="show-login">Login Here</a></p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Counter-Up/1.0.0/jquery.counterup.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/tempusdominus-bootstrap-4/5.1.2/js/tempusdominus-bootstrap-4.min.js"></script>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginSection = document.getElementById('login-model');
+            const registerSection = document.getElementById('register-model');
+            const showRegister = document.getElementById('show-register');
+            const showLogin = document.getElementById('show-login');
+            const closeLogin = document.getElementById('close-login');
+            const closeRegister = document.getElementById('close-register');
+
+            function showModal(section) {
+                section.style.display = 'block';
+            }
+
+            function hideModal(section) {
+                section.style.display = 'none';
+            }
+
+            showRegister.addEventListener('click', (e) => {
+                e.preventDefault();
+                hideModal(loginSection);
+                showModal(registerSection);
+            });
+
+            showLogin.addEventListener('click', (e) => {
+                e.preventDefault();
+                hideModal(registerSection);
+                showModal(loginSection);
+            });
+
+            closeLogin.addEventListener('click', () => hideModal(loginSection));
+            closeRegister.addEventListener('click', () => hideModal(registerSection));
+
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === loginSection) hideModal(loginSection);
+                if (e.target === registerSection) hideModal(registerSection);
+            });
+        });
+                // Initialize WOW.js for animations
+        new WOW().init();
+
+        // Back to top button
+        $(window).scroll(function () {
+            if ($(this).scrollTop() > 300) {
+                $('.back-to-top').fadeIn('slow');
+            } else {
+                $('.back-to-top').fadeOut('slow');
+            }
+        });
+
+        $('.back-to-top').click(function (e) {
+            e.preventDefault();
+            $('html, body').animate({ scrollTop: 0 }, '300');
+        });
+
+        // Sticky Navbar
+        $(window).scroll(function () {
+            if ($(this).scrollTop() > 90) {
+                $('.nav-bar').addClass('sticky-top shadow');
+            } else {
+                $('.nav-bar').removeClass('sticky-top shadow');
+            }
+        });
+
+        // Counter animation
+        $('.counter-value').counterUp({
+            delay: 10,
+            time: 2000
+        });
+
+        // Date picker
+        $(function () {
+            $('#date1').datetimepicker({
+                format: 'L'
+            });
+        });
+
+        // Video Modal
+        $(document).ready(function() {
+            // Set the path to your local video file
+            var videoSrc = "bulkemail2.mp4"; // Update this path as needed
+            
+            $('.btn-play').click(function() {
+                // When play button is clicked, set the video source
+                var video = document.getElementById('localVideo');
+                video.src = videoSrc;
+                video.load(); // Reload the video with new source
+            });
+            
+            $('#videoModal').on('shown.bs.modal', function(e) {
+                // Play the video when modal is shown
+                var video = document.getElementById('localVideo');
+                if (video.src) {
+                    video.play();
+                }
+            });
+            
+            $('#videoModal').on('hide.bs.modal', function(e) {
+                // Pause and reset the video when modal is hidden
+                var video = document.getElementById('localVideo');
+                video.pause();
+                video.currentTime = 0;
+            });
+        });
+
+        // Carousel initialization
+        $(".header-carousel").owlCarousel({
+            autoplay: true,
+            smartSpeed: 1500,
+            items: 1,
+            dots: false,
+            loop: true,
+            nav: true,
+            navText: [
+                '<i class="bi bi-chevron-left"></i>',
+                '<i class="bi bi-chevron-right"></i>'
+            ]
+        });
+
+        $(".service-carousel").owlCarousel({
+            autoplay: true,
+            smartSpeed: 1000,
+            center: true,
+            margin: 25,
+            dots: true,
+            loop: true,
+            nav: false,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                576: {
+                    items: 2
+                },
+                768: {
+                    items: 3
+                }
+            }
+        });
+
+        $(".testimonial-carousel").owlCarousel({
+            autoplay: true,
+            smartSpeed: 1000,
+            center: true,
+            dots: false,
+            loop: true,
+            nav: true,
+            navText: [
+                '<i class="bi bi-arrow-left"></i>',
+                '<i class="bi bi-arrow-right"></i>'
+            ],
+            responsive: {
+                0: {
+                    items: 1
+                },
+                768: {
+                    items: 2
+                },
+                992: {
+                    items: 3
+                }
+            }
+        });
+
+        // Authentication functionality
+        let validUsers = JSON.parse(localStorage.getItem('validUsers')) || {
+            "awatadesumit1718@gmail.com": "sumit@123",
+            "vaishnavipadgal@gmail.com": "vaishnavi@123",
+            "icmeed@sknscoe.ac.in": "icmeed@123",
+            "kavadeakanksha@gmail.com": "akanksha@123",
+            "awatadesandy1718@gmail.com": "sandy@123",
+            "vaishnavi@gmail.com": "vaishnavi@123",
+            "sumit@gmail.com": "sumit@123"
+        };
+
+        // Save initial validUsers to localStorage if not already present
+        if (!localStorage.getItem('validUsers')) {
+            localStorage.setItem('validUsers', JSON.stringify(validUsers));
+        }
+
+        // Check authentication status on page load
+        checkAuthStatus();
+
+        // Check for logout parameter in URL
+        checkLogoutParam();
+
+        // Login/Register modal functionality
+        $(document).ready(function () {
+            // Hide spinner when page is loaded
+            $('#spinner').removeClass('show');
+
+            // Show login modal
+            $('#login-button').click(function () {
+                resetLoginForm();
+                $('#login-model').fadeIn();
+                $('body').css('overflow', 'hidden');
+            });
+
+            // Show register modal from login
+            $('#show-register').click(function (e) {
+                e.preventDefault();
+                resetLoginForm();
+                $('#login-model').fadeOut(function () {
+                    resetRegisterForm();
+                    $('#register-model').fadeIn();
+                });
+            });
+
+            // Show login modal from register
+            $('#show-login').click(function (e) {
+                e.preventDefault();
+                resetRegisterForm();
+                $('#register-model').fadeOut(function () {
+                    resetLoginForm();
+                    $('#login-model').fadeIn();
+                });
+            });
+
+            // Close modals
+            $('#close-login, #close-register').click(function () {
+                resetLoginForm();
+                resetRegisterForm();
+                $('#login-model, #register-model').fadeOut();
+                $('body').css('overflow', 'auto');
+            });
+
+            // Close modal when clicking outside
+            $(window).click(function (e) {
+                if ($(e.target).hasClass('login-section')) {
+                    resetLoginForm();
+                    resetRegisterForm();
+                    $(e.target).fadeOut();
+                    $('body').css('overflow', 'auto');
+                }
+            });
+
+            // Logout functionality
+            $('#logout-button').click(function (e) {
+                e.preventDefault();
+                localStorage.removeItem('loggedInUserEmail');
+                showAlert('You have been logged out successfully', 'success');
+                // Update UI to show login button and hide user info
+                $('#user-info').hide();
+                $('#login-button').show();
+                // Optional: Redirect to home page or refresh
+                window.location.href = 'index1.html';
+            });
+
+            // Login form submission
+            $('#login-form').submit(function (e) {
+                e.preventDefault();
+
+                const email = $('#login-email').val().trim();
+                const password = $('#login-password').val();
+
+                // Clear previous error messages
+                $('.error-message').remove();
+
+                // Validate fields
+                let isValid = true;
+
+                if (!email) {
+                    $('#login-email').after('<div class="error-message text-danger small mt-1">Please enter your email</div>');
+                    isValid = false;
+                } else if (!validateEmail(email)) {
+                    $('#login-email').after('<div class="error-message text-danger small mt-1">Please enter a valid email</div>');
+                    isValid = false;
+                }
+
+                if (!password) {
+                    $('#login-password').after('<div class="error-message text-danger small mt-1">Please enter your password</div>');
+                    isValid = false;
+                }
+
+                if (!isValid) {
+                    return;
+                }
+
+                // Get the latest validUsers from localStorage
+                const storedUsers = JSON.parse(localStorage.getItem('validUsers')) || {};
+
+                if (storedUsers.hasOwnProperty(email)) {
+                    if (storedUsers[email] === password) {
+                        // Successful login
+                        localStorage.setItem('loggedInUserEmail', email);
+                        showAlert('Login successful!', 'success');
+
+                        // Update UI
+                        $('#login-button').hide();
+                        $('#user-info').show();
+                        $('#username-display').text(email);
+                        
+                        // Show Email Management link only for bulkemailservice1@gmail.com
+                        if (email === 'bulkemailservice1@gmail.com') {
+                            $('#email-management-link').show();
+                        } else {
+                            $('#email-management-link').hide();
+                        }
+
+                        // Clear and close the form
+                        resetLoginForm();
+                        $('#login-model').fadeOut();
+                        $('body').css('overflow', 'auto');
+
+                        // Redirect after a short delay
+                        setTimeout(() => {
+                            window.location.href = 'main.html';
+                        }, 1000);
+                    } else {
+                        showAlert('Incorrect password', 'danger');
+                        // Clear just the password field
+                        $('#login-password').val('');
+                    }
+                } else {
+                    showAlert('Email not registered. Please register first.', 'danger');
+                    // Clear both fields
+                    $('#login-email').val('');
+                    $('#login-password').val('');
+                }
+            });
+
+            // Registration form submission
+            $('#register-form').submit(function (e) {
+                e.preventDefault();
+
+                const name = $('#register-name').val().trim();
+                const email = $('#register-email').val().trim();
+                const password = $('#register-password').val();
+                const confirmPassword = $('#register-confirm-password').val();
+
+                // Clear previous error messages
+                $('.error-message').remove();
+
+                // Validate fields
+                let isValid = true;
+
+                if (!name) {
+                    $('#register-name').after('<div class="error-message text-danger small mt-1">Please enter your name</div>');
+                    isValid = false;
+                }
+
+                if (!email) {
+                    $('#register-email').after('<div class="error-message text-danger small mt-1">Please enter your email</div>');
+                    isValid = false;
+                } else if (!validateEmail(email)) {
+                    $('#register-email').after('<div class="error-message text-danger small mt-1">Please enter a valid email</div>');
+                    isValid = false;
+                }
+
+                if (!password) {
+                    $('#register-password').after('<div class="error-message text-danger small mt-1">Please enter a password</div>');
+                    isValid = false;
+                } else if (password.length < 6) {
+                    $('#register-password').after('<div class="error-message text-danger small mt-1">Password must be at least 6 characters</div>');
+                    isValid = false;
+                }
+
+                if (!confirmPassword) {
+                    $('#register-confirm-password').after('<div class="error-message text-danger small mt-1">Please confirm your password</div>');
+                    isValid = false;
+                } else if (password !== confirmPassword) {
+                    $('#register-confirm-password').after('<div class="error-message text-danger small mt-1">Passwords do not match</div>');
+                    isValid = false;
+                }
+
+                if (!$('#terms-agree').is(':checked')) {
+                    $('#terms-agree').parent().after('<div class="error-message text-danger small mt-1">You must agree to the terms</div>');
+                    isValid = false;
+                }
+
+                if (!isValid) {
+                    return;
+                }
+
+                // Get the latest validUsers from localStorage
+                const storedUsers = JSON.parse(localStorage.getItem('validUsers')) || {};
+
+                if (storedUsers.hasOwnProperty(email)) {
+                    showAlert('Email already registered', 'danger');
+                    return;
+                }
+
+                // Register new user
+                storedUsers[email] = password;
+                localStorage.setItem('validUsers', JSON.stringify(storedUsers));
+
+                showAlert('Registration successful! Please login.', 'success');
+                resetRegisterForm();
+                $('#register-model').fadeOut(function () {
+                    $('#login-model').fadeIn();
+                });
+            });
+        });
+
+        // Helper functions
+        function resetLoginForm() {
+            $('#login-form')[0].reset();
+            $('#login-form .error-message').remove();
+        }
+
+        function resetRegisterForm() {
+            $('#register-form')[0].reset();
+            $('#register-form .error-message').remove();
+            $('#terms-agree').prop('checked', false);
+        }
+
+        // Check authentication status
+        function checkAuthStatus() {
+            const loggedInUser = localStorage.getItem('loggedInUserEmail');
+            if (loggedInUser) {
+                // User is logged in - show logout button and hide login button
+                $('#login-button').hide();
+                $('#user-info').show();
+                $('#username-display').text(loggedInUser);
+                
+                // Show Email Management link only for bulkemailservice1@gmail.com
+                if (loggedInUser === 'bulkemailservice1@gmail.com') {
+                    $('#email-management-link').show();
+                } else {
+                    $('#email-management-link').hide();
+                }
+            } else {
+                // User is not logged in - show login button and hide logout button
+                $('#login-button').show();
+                $('#user-info').hide();
+                $('#email-management-link').hide();
+            }
+        }
+
+        // Validate email format
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        // Check URL for logout parameter
+        function checkLogoutParam() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('logout') === 'true') {
+                localStorage.removeItem('loggedInUserEmail');
+                showAlert('You have been logged out', 'success');
+                // Clean URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+                // Update UI
+                checkAuthStatus();
+            }
+        }
+
+        // Display alert message
+        function showAlert(message, type) {
+            const alertContainer = $('#alert-container');
+
+            // Create alert HTML
+            const alertDiv = $(`
+            <div class="alert-box">
+                <div class="alert alert-${type} alert-dismissible fade show mb-0" role="alert">
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            </div>
+        `);
+
+            // Add to container
+            alertContainer.append(alertDiv);
+
+            // Add has-alert class to body
+            $('body').addClass('has-alert');
+
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                alertDiv.fadeOut(500, function () {
+                    $(this).remove();
+                    if ($('#alert-container').children().length === 0) {
+                        $('body').removeClass('has-alert');
+                    }
+                });
+            }, 5000);
+
+            // Handle close button
+            alertDiv.find('.btn-close').click(function () {
+                alertDiv.fadeOut(500, function () {
+                    $(this).remove();
+                    if ($('#alert-container').children().length === 0) {
+                        $('body').removeClass('has-alert');
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+
+</html>

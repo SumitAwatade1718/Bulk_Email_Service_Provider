@@ -1,0 +1,1290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/281/281769.png" type="image/x-icon">
+    <title>Bulk Email Service</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Header Styles */
+/* Header Section */
+.header {
+    background-color: #fff;
+    padding: 0 15px; /* Adjusts the space around the header */
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Removes gaps between sections */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 99%; /* Set the header width to 99% */
+    z-index: 1000;
+    height: 60px; /* Height of the header */
+}
+
+/* Left section containing menu and logo */
+.header .left {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Aligns content to the left */
+    width: 17%; /* Adjust the left section to take up 20% of the header */
+}
+
+/* Menu icon styles */
+.header .left i {
+    margin-right: 0px; /* Adjusts space between menu icon and logo */
+    cursor: pointer;
+    color: #333;
+}
+
+/* Gmail logo styles */
+.header .left img {
+    width: 45px;
+    height: 25px;
+}
+
+/* Bulk Email Service text */
+.header .left .logo-text {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin-left: 0px;
+}
+
+/* Search bar container */
+.header .search-bar {
+    width: 70%; /* Adjust the search bar to take up 50% of the header */
+    position: relative;
+    max-width: 1200px; 
+    padding-right: auto;/* Ensures the search bar doesn't grow too wide */
+}
+
+/* Search input field */
+.header .search-bar input {
+    width: 100%;
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    padding-left: 40px;
+    background-color: #f1f3f4;
+    font-size: 14px;
+}
+
+/* Search icon inside search bar */
+.header .search-bar i {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    color: #777;
+}
+
+/* Right section containing user info and actions */
+.header .right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 25%; /* Adjust the right section to take up 25% of the header */
+    min-width: 220px; /* Keeps minimum width for the right section */
+}
+
+/* User email display text */
+.header .right #userEmailDisplay {
+    font-weight: 500;
+    color: #0d0d0d;
+    font-size: 14px;
+    margin-right: 15px;
+    margin-left: 0px ;
+}
+
+/* User profile image */
+.header .right .google-account img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    
+    cursor: pointer;
+}
+
+/* Logout icon */
+.header .right #logout-icon {
+    color: #0a0a0a;
+    transition: color 0.2s;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.header .right #logout-icon:hover {
+    color: #d93025; /* Red color on hover */
+}
+
+  
+.compose-button {
+    padding: 12px 24px;
+    border-radius: 24px;
+    background-color: #92e095; /* Dark green base color */
+    color: white;
+    font-weight: 500;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    outline: none;
+    transform: scale(1);
+}
+
+.compose-button:hover {
+    background-color: #388E3C; /* Darker green on hover */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    transform: scale(1.05) translateY(-1px); /* Zoom effect */
+}
+
+.compose-button:active {
+    background-color: #2E7D32; /* Even darker green when pressed */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    transform: scale(0.98) translateY(0); /* Slight press-down effect */
+}
+
+
+.left-nav {
+    width: 250px;
+    position: fixed;
+    left: 0;
+    top: 60px;
+    height: calc(100% - 60px); /* Takes up remaining height */
+    background-color: #fff;
+    box-shadow: 3px 0 5px rgba(0, 0, 0, 0.2);
+    padding-top: 20px; /* Padding from top */
+    overflow-y: auto;
+    transition: width 0.3s ease;
+}
+
+.left-nav.collapsed {
+    width: 80px; /* Collapsed width */
+}
+
+.left-nav ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.left-nav ul li {
+    padding: 15px 20px; /* Padding inside each list item */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.2s ease;
+}
+
+.left-nav ul li:hover {
+    background-color: #f1f1f1; /* Hover effect */
+}
+
+.left-nav ul li i.material-icons {
+    margin-right: 15px; /* Space between icon and text */
+    color: #333;
+}
+
+.left-nav.collapsed ul li span {
+    display: none;
+}
+
+.compose-button {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px; /* Padding around the button */
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 5px;
+    margin: 20px; /* Margin around the button */
+    transition: background-color 0.2s ease;
+}
+
+.compose-button:hover {
+    background-color: #45a049;
+}
+
+.compose-button i {
+    margin-right: 10px; /* Space between icon and text */
+}
+
+.more .dropdown li {
+    transition: background-color 0.2s;
+}
+
+.more .dropdown li:hover {
+    background-color: #f0f0f0;
+    border-radius: 0 20px 20px 0;
+}
+
+.dropdown {
+    display: none;
+    background-color: #fff;
+    box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.1);
+    position: absolute;
+    left: 100%;
+    top: 0;
+    width: 200px;
+    padding-top: 10px; /* Padding inside the dropdown */
+}
+
+.dropdown li {
+    padding: 10px 20px; /* Padding inside each dropdown item */
+    cursor: pointer;
+}
+
+.dropdown li:hover {
+    background-color: #f1f1f1;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px; /* Gap between options */
+    margin-bottom: 20px; /* Margin below options */
+}
+
+button {
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 15px; /* Padding inside the button */
+    cursor: pointer;
+    transition: background 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 5px; /* Gap between icon and text */
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+.compose-form {
+    display: none;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 20px; /* Padding inside the form */
+    position: absolute;
+    top: 80px;
+    left: 260px;
+    width: calc(100% - 305px); /* Adjust form width */
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+    overflow: hidden;
+    transform: translateY(-20px);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.compose-form.show {
+    display: block;
+    transform: translateY(0);
+    opacity: 1;
+}
+
+
+.form-group {
+    margin-bottom: 15px; /* Margin below each form group */
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px; /* Padding inside form fields */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px; /* Margin above secondary button */
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 15px; /* Padding inside danger button */
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+.rich-text-container {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.rich-text-toolbar {
+    background-color: #f5f5f5;
+    padding: 8px; /* Padding in toolbar */
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px; /* Gap between toolbar buttons */
+}
+
+.rich-text-toolbar select {
+    padding: 5px;
+    border-radius: 3px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.rich-text-toolbar button {
+    background-color: #fff;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.rich-text-toolbar button:hover {
+    background-color: #f0f0f0;
+}
+
+.color-selector {
+    position: relative;
+}
+
+.color-selector button {
+    padding: 5px 10px; /* Padding inside color button */
+    display: flex;
+    align-items: center;
+}
+
+.color-palette {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border: 1px solid #ddd;
+    padding: 5px;
+    border-radius: 4px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    z-index: 1000;
+    width: 180px;
+    flex-wrap: wrap;
+    gap: 5px; /* Gap between color options */
+    margin-top: 5px;
+}
+
+.color-option {
+    width: 25px;
+    height: 25px;
+    border-radius: 3px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    display: inline-block;
+    margin: 3px; /* Margin between color options */
+}
+
+.color-option:hover {
+    transform: scale(1.1);
+}
+
+.color-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #000;
+    display: inline-block;
+    margin-left: 5px;
+}
+
+.rich-text-content {
+    min-height: 200px;
+    padding: 10px; /* Padding inside the content */
+    background-color: white;
+    overflow-y: auto;
+    border-top: none;
+}
+/* Add to your existing styles */
+.rich-text-toolbar button.active-mic {
+    background-color: #ff0000;
+    color: white;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.speech-status {
+    display: inline-block;
+    margin-left: 5px;
+    font-size: 12px;
+    color: #666;
+}
+
+#csvInputSection {
+    padding: 20px; /* Padding around CSV input section */
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 20px; /* Space below the CSV section */
+}
+
+#csvInputSection .form-group {
+    margin-bottom: 15px; /* Space below form groups */
+}
+
+#csvInputSection label {
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px; /* Space below labels */
+    display: block;
+}
+
+#csvInputSection input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+#csvInputSection .form-text.text-muted {
+    font-size: 12px;
+    color: #4CAF50;
+    margin-top: 5px; /* Space above text-muted */
+}
+
+#csvInputSection .btn-secondary {
+    background-color: #4CAF50;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px; /* Space above button */
+}
+
+#csvInputSection .btn-secondary:hover {
+    background-color: #2e8531;
+}
+
+#csvInputSection .btn-secondary i {
+    margin-right: 5px; /* Space between icon and text in button */
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+    .left-nav {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .header .left {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header .search-bar {
+        width: 100%;
+    }
+
+    .compose-form {
+        width: 100%;
+        left: 0;
+        padding: 10px; /* Adjust padding on small screens */
+    }
+}
+
+    </style>
+</head>
+<body>
+    
+    <!-- Header Section -->
+<div class="header">
+    <!-- Left Section: Contains menu toggle and Gmail logo -->
+    <div class="left">
+        <!-- Hamburger menu icon for sidebar toggle -->
+        <i class="material-icons" id="menu-toggle">menu</i>
+        <!-- Gmail logo -->
+        <img src="bulk email logo.png" alt="Gmail Logo">
+        <div class="logo-text">Bulk Email Service</div>
+        
+    </div>
+
+    <!-- Middle Section: Search bar -->
+    <div class="search-bar">
+        <!-- Search icon -->
+        <i class="material-icons">search</i>
+        <!-- Search input field -->
+        <input type="text" placeholder="Search mail">
+    </div>
+
+    <!-- Right Section: Contains user info and actions -->
+    <div class="right">
+        <!-- User email display (filled by JavaScript) -->
+        <span id="userEmailDisplay"></span>
+        
+        <!-- User profile icon -->
+        <div class="google-account">
+            <img src="https://www.w3schools.com/howto/img_avatar.png" alt="Google Account">
+        </div>
+        
+        <!-- Logout icon -->
+        <i class="fa-solid fa-right-from-bracket" id="logout-icon" style="margin-left: 15px; cursor: pointer; font-size: 20px;"></i>
+    </div>
+</div>
+
+    <!-- Sidebar Navigation Section -->
+    <div class="left-nav" id="sidebar">
+        <div class="compose-button" id="compose-btn">
+            <i class="material-icons">edit</i> Compose
+        </div>
+        <ul>
+            <ul style="list-style: none; padding: 0; margin: 0 0 0 20px; color: black;">
+                <li style="padding: 12px 0 12px 10px;">
+                    <a href="email_tracking_dashboard.php" style="text-decoration: none; color: black; display: flex; align-items: center;">
+                        <i class="material-icons" style="margin-right: 15px;">outbox</i>
+                        <span>Outbox</span>
+                    </a>
+                </li>
+                
+                <li style="padding: 12px 0 12px 10px;">
+                    <a href="#" style="text-decoration: none; color: black; display: flex; align-items: center;">
+                        <i class="material-icons" style="margin-right: 15px;">star</i>
+                        <span>Starred</span>
+                    </a>
+                </li>
+                <li style="padding: 12px 0 12px 10px;">
+                    <a href="#" style="text-decoration: none; color: black; display: flex; align-items: center;">
+                        <i class="material-icons" style="margin-right: 15px;">snooze</i>
+                        <span>Snoozed</span>
+                    </a>
+                </li>
+                <li style="padding: 12px 0 12px 10px;">
+                    <a href="email_log.php" style="text-decoration: none; color: black; display: flex; align-items: center;">
+                        <i class="material-icons" style="margin-right: 15px;">send</i>
+                        <span>Sent</span>
+                    </a>
+                </li>
+                <li style="padding: 12px 0 12px 10px;">
+                    <a href="#" style="text-decoration: none; color: black; display: flex; align-items: center;">
+                        <i class="material-icons" style="margin-right: 15px;">drafts</i>
+                        <span>Drafts</span>
+                    </a>
+                </li>
+            </ul>
+            <li class="more" style="padding: 12px 0 12px 10px; cursor: pointer;">
+                <div style="display: flex; align-items: center;">
+                    <i class="material-icons">expand_more</i> 
+                    <span>More</span>
+                </div>
+                <ul class="dropdown" style="display: none; list-style: none; padding-left: 24px; margin-top: 8px;">
+                    <li style="padding: 8px 0;">
+                        <a href="#" style="text-decoration: none; color: black; display: flex; align-items: center;">
+                            <i class="material-icons" style="margin-right: 15px;">label_important</i>
+                            <span>Important</span>
+                        </a>
+                    </li>
+                    <li style="padding: 8px 0;">
+                        <a href="#" style="text-decoration: none; color: black; display: flex; align-items: center;">
+                            <i class="material-icons" style="margin-right: 15px;">chat</i>
+                            <span>Chats</span>
+                        </a>
+                    </li>
+                    <li style="padding: 8px 0;">
+                        <a href="#" style="text-decoration: none; color: black; display: flex; align-items: center;">
+                            <i class="material-icons" style="margin-right: 15px;">schedule</i>
+                            <span>Scheduled</span>
+                        </a>
+                    </li>
+                    <li style="padding: 8px 0;">
+                        <a href="#" style="text-decoration: none; color: black; display: flex; align-items: center;">
+                            <i class="material-icons" style="margin-right: 15px;">mail</i>
+                            <span>All Mail</span>
+                        </a>
+                    </li>
+                    <li style="padding: 8px 0;">
+                        <a href="#" style="text-decoration: none; color: black; display: flex; align-items: center;">
+                            <i class="material-icons" style="margin-right: 15px;">delete</i>
+                            <span>Trash</span>
+                        </a>
+                    </li>
+        </ul>
+    </div>
+
+    <!-- Compose Form Section -->
+<div class="compose-form" id="composeForm">
+    <form id="emailForm" action="sm.php" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>From:</label>
+            <input type="text" class="form-control" id="fromEmail" name="fromEmail" readonly>
+            <p id="statusText" style="color: green; margin-top: 5px;">Verified Mail ID</p>
+        </div>
+        
+        <div class="form-group">
+            <label>Select how you want to provide email addresses:</label><br>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="emailMethod" id="manualInput" value="manual" onclick="toggleEmailInput()" checked>
+                <label class="form-check-label" for="manualInput">Manually enter email addresses</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="emailMethod" id="uploadCSV" value="csv" onclick="toggleEmailInput()">
+                <label class="form-check-label" for="uploadCSV">Upload CSV file</label>
+            </div>
+        </div>
+
+        <div id="manualInputSection" class="optional-input highlight">
+            <div class="form-group">
+                <label for="emails">Email Addresses (comma separated)</label>
+                <textarea class="form-control" id="emails" name="emails" rows="3" placeholder="Enter email addresses"></textarea>
+            </div>
+        </div>
+
+        <div id="csvInputSection" class="optional-input highlight" style="display:none;">
+            <div class="form-group">
+                <label for="csv_file">Upload CSV File</label>
+                <input type="file" class="form-control" id="csv_file" name="csv_file" accept=".csv">
+                <small class="form-text text-muted">Upload a CSV file with a list of email addresses.</small>
+                <br>
+                <a href="DEMOUPLOAD.csv" download="DEMOUPLOAD.csv" class="btn btn-secondary">
+                    <i class="fas fa-download"></i> Download Demo CSV
+                </a>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="subject">Email Subject</label>
+            <input type="text" class="form-control" id="subject" name="subject" placeholder="Enter email subject" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="body">Email Body</label>
+            <div class="rich-text-container">
+                <div class="rich-text-toolbar">
+                    <button type="button" id="speechToTextBtn" title="Speech to Text">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button type="button" onclick="formatText('bold')" title="Bold"><i class="fas fa-bold"></i></button>
+                    <button type="button" onclick="formatText('italic')" title="Italic"><i class="fas fa-italic"></i></button>
+                    <button type="button" onclick="formatText('underline')" title="Underline"><i class="fas fa-underline"></i></button>
+                   
+                    <select onchange="formatText('fontName', this.value)" title="Font Style">
+                        <option value="">Font Style</option>
+                        <option value="Garamond">Garamond</option>
+                        <option value="Palatino">Palatino</option>
+                        <option value="Baskerville">Baskerville</option>
+                        <option value="Cambria">Cambria</option>
+                        <option value="Nimbus Roman">Nimbus Roman</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Arial">Arial</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Courier New">Courier New</option>
+                        <option value="Trebuchet MS">Trebuchet MS</option>
+                        <option value="Lucida Sans">Lucida Sans</option>
+                        <option value="Comic Sans MS">Comic Sans MS</option>
+                        <option value="Impact">Impact</option>
+                        <option value="Monaco">Monaco</option>
+                    </select>
+
+                    <select onchange="formatText('fontSize', this.value)" title="Font Size">
+                        <option value="">Font Size</option>
+                        <option value="1">Small</option>
+                        <option value="3">Normal</option>
+                        <option value="5">Large</option>
+                        <option value="7">Larger</option>
+                        <option value="1">8px</option>
+                        <option value="2">10px</option>
+                        <option value="3">12px</option>
+                        <option value="4">14px</option>
+                        <option value="5">18px</option>
+                        <option value="6">24px</option>
+                        <option value="7">36px</option>
+                    </select>
+                    <div class="color-selector">
+                        <button type="button" id="colorButton" title="Text Color">
+                            <i class="fas fa-palette"></i>
+                            <span id="currentColorIndicator" class="color-indicator"></span>
+                        </button>
+                        <div id="colorPalette" class="color-palette">
+                            <div class="color-option" style="background-color: #000000;" onclick="applyTextColor('#000000')"></div>
+                            <div class="color-option" style="background-color: #FF0000;" onclick="applyTextColor('#FF0000')"></div>
+                            <div class="color-option" style="background-color: #0000FF;" onclick="applyTextColor('#0000FF')"></div>
+                            <div class="color-option" style="background-color: #008000;" onclick="applyTextColor('#008000')"></div>
+                            <div class="color-option" style="background-color: #FFA500;" onclick="applyTextColor('#FFA500')"></div>
+                            <div class="color-option" style="background-color: #800080;" onclick="applyTextColor('#800080')"></div>
+                            <div class="color-option" style="background-color: #A52A2A;" onclick="applyTextColor('#A52A2A')"></div>
+                            <div class="color-option" style="background-color: #808080;" onclick="applyTextColor('#808080')"></div>
+                            <div class="color-option" style="background-color: #FFFF00;" onclick="applyTextColor('#FFFF00')"></div>
+                            <div class="color-option" style="background-color: #00FFFF;" onclick="applyTextColor('#00FFFF')"></div>
+                            <div class="color-option" style="background-color: #FF00FF;" onclick="applyTextColor('#FF00FF')"></div>
+                            <div class="color-option" style="background-color: #C0C0C0;" onclick="applyTextColor('#C0C0C0')"></div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="formatText('justifyLeft')" title="Align Left"><i class="fas fa-align-left"></i></button>
+                    <button type="button" onclick="formatText('justifyCenter')" title="Align Center"><i class="fas fa-align-center"></i></button>
+                    <button type="button" onclick="formatText('justifyRight')" title="Align Right"><i class="fas fa-align-right"></i></button>
+                    <button type="button" onclick="formatText('insertUnorderedList')" title="Bullet List"><i class="fas fa-list-ul"></i></button>
+                    <button type="button" onclick="formatText('insertOrderedList')" title="Numbered List"><i class="fas fa-list-ol"></i></button>
+                </div>
+                <div class="rich-text-content" id="richTextEditor" contenteditable="true"></div>
+                <textarea class="form-control" id="body" name="body" rows="5" style="display:none;" required></textarea>
+            </div>
+        </div>
+        
+        <!-- NEW SCHEDULING SECTION -->
+        <div class="form-group">
+            <label for="send_option">Send Option:</label>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="send_option" id="send_now" value="now" checked onclick="toggleSendOption()">
+                <label class="form-check-label" for="send_now">Send Immediately</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="send_option" id="schedule_later" value="schedule" onclick="toggleSendOption()">
+                <label class="form-check-label" for="schedule_later">Schedule for Later</label>
+            </div>
+        </div>
+
+        <div id="schedule_options" class="optional-input" style="display:none;">
+            <div class="form-group">
+                <label for="scheduled_time">Schedule Date & Time:</label>
+                <input type="datetime-local" class="form-control" id="scheduled_time" name="scheduled_time">
+                <small class="form-text text-muted">Select future date and time</small>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="attachment">Attachment</label>
+            <input type="file" class="form-control" id="attachment" name="attachment">
+        </div>
+        <div class="options">
+            <button type="button"><i class="fas fa-paperclip"></i></button>
+            <button type="button" onclick="insertLink()"><i class="fas fa-link"></i></button>
+            <button type="button" onclick="insertEmoji()"><i class="fas fa-smile"></i></button>
+            <button type="button"><i class="fas fa-cloud-upload-alt"></i></button>
+            <button type="button"><i class="fas fa-image"></i></button>
+            <button type="button"><i class="fas fa-lock"></i></button>
+            <button type="button"><i class="fas fa-signature"></i></button>
+            <button type="button" class="more-options"><i class="fas fa-ellipsis-h"></i></button>
+        </div>
+        <div class="form-group">
+            <button type="submit" class="btn btn-danger btn-lg" id="submitButton">Send Emails</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.getElementById('emailForm').addEventListener('submit', function(e) {
+    // Get the rich text content
+    document.getElementById('body').value = document.getElementById('richTextEditor').innerHTML;
+    
+    // Validate scheduled time if scheduling is selected
+    if (document.getElementById('schedule_later').checked) {
+        const scheduledTime = new Date(document.getElementById('scheduled_time').value);
+        const now = new Date();
+        
+        if (scheduledTime <= now) {
+            alert('Please select a future date and time for scheduling');
+            e.preventDefault();
+            return false;
+        }
+        
+        // Add visual feedback that it's being scheduled
+        alert('Email will be sent at: ' + scheduledTime.toLocaleString());
+    }
+    
+    return true;
+});
+    // Add this function to handle scheduling toggle
+    function toggleSendOption() {
+        const scheduleOptions = document.getElementById('schedule_options');
+        const submitButton = document.getElementById('submitButton');
+        
+        if (document.getElementById('schedule_later').checked) {
+            scheduleOptions.style.display = 'block';
+            submitButton.textContent = 'Schedule Emails';
+            
+            // Set minimum datetime to now
+            const now = new Date();
+            const timezoneOffset = now.getTimezoneOffset() * 60000;
+            const localISOTime = (new Date(now - timezoneOffset)).toISOString().slice(0, 16);
+            document.getElementById('scheduled_time').min = localISOTime;
+            document.getElementById('scheduled_time').value = localISOTime;
+        } else {
+            scheduleOptions.style.display = 'none';
+            submitButton.textContent = 'Send Emails';
+        }
+    }
+
+    // Update form submission to validate scheduling time
+    document.getElementById('emailForm').addEventListener('submit', function(e) {
+        // Get the rich text content and put it in the hidden textarea
+        document.getElementById('body').value = document.getElementById('richTextEditor').innerHTML;
+        
+        // Validate scheduled time if scheduling is selected
+        if (document.getElementById('schedule_later').checked) {
+            const scheduledTime = new Date(document.getElementById('scheduled_time').value);
+            const now = new Date();
+            
+            if (scheduledTime <= now) {
+                alert('Please select a future date and time for scheduling');
+                e.preventDefault();
+                return false;
+            }
+        }
+        
+        return true;
+    });
+
+        document.querySelector('.more').addEventListener('click', function() {
+            const dropdown = this.querySelector('.dropdown');
+            const icon = this.querySelector('.material-icons');
+            
+            if (dropdown.style.display === 'none') {
+                dropdown.style.display = 'block';
+                icon.textContent = 'expand_less';
+            } else {
+                dropdown.style.display = 'none';
+                icon.textContent = 'expand_more';
+            }
+        });
+        // Add this to your existing JavaScript
+        document.getElementById('speechToTextBtn').addEventListener('click', function() {
+    const editor = document.getElementById('richTextEditor');
+    const btn = this;
+    
+    // Check if speech recognition is available
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+        alert('Speech recognition is not supported in your browser. Try Chrome or Edge.');
+        return;
+    }
+    
+    const recognition = new SpeechRecognition();
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.lang = 'en-US';
+    
+    // Toggle recognition on/off
+    if (btn.classList.contains('active-mic')) {
+        recognition.stop();
+        btn.classList.remove('active-mic');
+        return;
+    }
+    
+    // Start recognition
+    btn.classList.add('active-mic');
+    recognition.start();
+    
+    recognition.onresult = function(event) {
+        // Save current selection/cursor position
+        const selection = window.getSelection();
+        const range = selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+        
+        // Get the recognized speech
+        let transcript = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+            if (event.results[i].isFinal) {
+                transcript += event.results[i][0].transcript;
+            }
+        }
+        
+        if (transcript) {
+            // Insert at cursor position
+            if (range) {
+                // Delete any selected text first
+                range.deleteContents();
+                // Insert new text
+                range.insertNode(document.createTextNode(transcript));
+                // Move cursor to end of inserted text
+                range.setStartAfter(range.endContainer);
+                range.collapse(true);
+                selection.removeAllRanges();
+                selection.addRange(range);
+            } else {
+                // If no selection, append to end
+                editor.innerHTML += transcript;
+            }
+            
+            // Update the hidden textarea
+            updateHiddenTextarea();
+        }
+    };
+    
+    recognition.onerror = function(event) {
+        console.error('Speech recognition error', event.error);
+        btn.classList.remove('active-mic');
+        
+        if (event.error === 'no-speech') {
+            alert('No speech was detected. Please try again.');
+        } else {
+            alert('Error occurred in recognition: ' + event.error);
+        }
+    };
+    
+    recognition.onend = function() {
+        btn.classList.remove('active-mic');
+    };
+});
+
+// Helper function to insert text at cursor position
+function insertTextAtCursor(text) {
+    const editor = document.getElementById('richTextEditor');
+    const selection = window.getSelection();
+    
+    if (selection.rangeCount) {
+        const range = selection.getRangeAt(0);
+        range.deleteContents();
+        range.insertNode(document.createTextNode(text));
+    } else {
+        editor.innerHTML += text;
+    }
+    
+    // Focus the editor
+    editor.focus();
+}
+
+         // Display logged in user's email
+         document.addEventListener('DOMContentLoaded', function() {
+            const userEmail = localStorage.getItem('loggedInUserEmail');
+            
+            if (userEmail) {
+                // Display user email in header
+                document.getElementById('userEmailDisplay').textContent = userEmail;
+                
+                // Set the From email in the compose form
+                document.getElementById('fromEmail').value = userEmail;
+            } else {
+                // If no user is logged in, redirect back to index.html
+                window.location.href = 'index1.html';
+            }
+        });
+        
+        document.getElementById('logout-icon').addEventListener('click', function() {
+            localStorage.removeItem('loggedInUserEmail');
+            window.location.href = 'index1.html?logout=true';
+        });
+        
+        
+
+        // Toggle dropdown visibility on click
+        document.querySelector('.more').addEventListener('click', function() {
+            const dropdown = this.querySelector('.dropdown');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        });
+
+        // Hide dropdown when clicking outside of it
+        document.addEventListener('click', function(event) {
+            const moreButton = document.querySelector('.more');
+            const dropdown = document.querySelector('.dropdown');
+
+            if (!moreButton.contains(event.target)) {
+                dropdown.style.display = 'none';
+            }
+        });
+
+        // Toggle sidebar collapse on menu button click
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('collapsed');
+            const composeForm = document.getElementById('composeForm');
+            composeForm.style.left = sidebar.classList.contains('collapsed') ? '60px' : '260px';
+            composeForm.style.width = sidebar.classList.contains('collapsed') ? 'calc(100% - 80px)' : 'calc(100% - 280px)';
+        });
+
+        // Show/Hide compose form
+        document.getElementById('compose-btn').addEventListener('click', function() {
+            const composeForm = document.getElementById('composeForm');
+            composeForm.classList.toggle('show');
+        });
+
+        function toggleEmailInput() {
+            const manualInputSection = document.getElementById('manualInputSection');
+            const csvInputSection = document.getElementById('csvInputSection');
+            const emailMethod = document.querySelector('input[name="emailMethod"]:checked').value;
+
+            if (emailMethod === 'manual') {
+                manualInputSection.style.display = 'block';
+                csvInputSection.style.display = 'none';
+            } else {
+                manualInputSection.style.display = 'none';
+                csvInputSection.style.display = 'block';
+            }
+        }
+
+        // Variables to store selection
+        let savedSelection = null;
+        let savedRange = null;
+        
+        // Function to save current selection
+        function saveSelection() {
+            if (window.getSelection) {
+                const sel = window.getSelection();
+                if (sel.getRangeAt && sel.rangeCount) {
+                    savedRange = sel.getRangeAt(0);
+                    savedSelection = sel;
+                }
+            }
+        }
+        
+        // Function to restore selection
+        function restoreSelection() {
+            const editor = document.getElementById('richTextEditor');
+            
+            if (savedRange) {
+                if (window.getSelection) {
+                    const sel = window.getSelection();
+                    sel.removeAllRanges();
+                    sel.addRange(savedRange);
+                }
+            } else {
+                // If no selection, move to the end
+                editor.focus();
+                const range = document.createRange();
+                range.selectNodeContents(editor);
+                range.collapse(false);
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+            }
+        }
+        
+        // Enhanced Rich Text Editor Functions
+        function formatText(command, value = null) {
+            const editor = document.getElementById('richTextEditor');
+            editor.focus();
+            
+            // If we have a saved selection, restore it first
+            if (savedRange) {
+                restoreSelection();
+            }
+            
+            document.execCommand(command, false, value);
+            updateHiddenTextarea();
+            
+            // After formatting, save the new selection
+            saveSelection();
+        }
+        
+        // Fixed apply text color function
+        function applyTextColor(color) {
+            const editor = document.getElementById('richTextEditor');
+            
+            // Focus the editor first
+            editor.focus();
+            
+            // Restore selection if we have one saved
+            if (savedRange) {
+                restoreSelection();
+            }
+            
+            // Apply the color to the selected text
+            document.execCommand('foreColor', false, color);
+            
+            // Update the hidden textarea
+            updateHiddenTextarea();
+            
+            // Update the color indicator
+            document.getElementById('currentColorIndicator').style.backgroundColor = color;
+            
+            // Hide the color palette
+            document.getElementById('colorPalette').style.display = 'none';
+            
+            // Save the selection after applying color
+            saveSelection();
+        }
+        
+        function updateHiddenTextarea() {
+            const richTextContent = document.getElementById('richTextEditor').innerHTML;
+            document.getElementById('body').value = richTextContent;
+        }
+        
+        function insertLink() {
+            const url = prompt('Enter the URL:');
+            if (url) {
+                // Save selection before prompt loses focus
+                saveSelection();
+                // Restore selection and apply link
+                restoreSelection();
+                formatText('createLink', url);
+            }
+        }
+        
+        function insertEmoji() {
+            // Save current selection before opening emoji panel
+            saveSelection();
+            
+            // Expanded list of emojis
+            const emojis = [
+                '😀', '😁', '😂', '🤣', '😃', '😄', '😅', '😆', '😉', '😊', 
+                '😋', '😎', '😍', '😘', '😗', '😙', '😚', '🙂', '🤗', '🤩', 
+                '🤔', '🤨', '😐', '😑', '😶', '🙄', '😏', '😣', '😥', '😮', 
+                '🤐', '😯', '😪', '😫', '😴', '😌', '😛', '😜', '😝', '🤤', 
+                '😒', '😓', '😔', '😕', '🙃', '🤑', '😲', '☹', '🙁', '😖', 
+                '😞', '😟', '😤', '😢', '😭', '😦', '😧', '😨', '😩', '🤯', 
+                '😬', '😰', '😱', '😳', '🤪', '😵', '😡', '😠', '🤬', '😷', 
+                '🤒', '🤕', '🤢', '🤮', '🤧', '😇', '🤠', '🤡', '🥳', '🥴', 
+                '🥺', '🤥', '🤫', '🤭', '🧐', '🤓', '😈', '👿', '👹', '👺', 
+                '💀', '👻', '👽', '🤖', '💩', '😺', '😸', '😹', '😻', '😼', 
+                '😽', '🙀', '😿', '😾'
+            ];
+            
+            let emojiPanel = document.createElement('div');
+            emojiPanel.style.position = 'absolute';
+            emojiPanel.style.backgroundColor = 'white';
+            emojiPanel.style.border = '1px solid #ddd';
+            emojiPanel.style.borderRadius = '4px';
+            emojiPanel.style.padding = '10px';
+            emojiPanel.style.display = 'flex';
+            emojiPanel.style.flexWrap = 'wrap';
+            emojiPanel.style.gap = '5px';
+            emojiPanel.style.zIndex = '1001';
+            
+            emojis.forEach(emoji => {
+                let emojiButton = document.createElement('span');
+                emojiButton.textContent = emoji;
+                emojiButton.style.fontSize = '20px';
+                emojiButton.style.cursor = 'pointer';
+                emojiButton.style.padding = '5px';
+                emojiButton.onclick = function() {
+                    // Restore selection before inserting emoji
+                    restoreSelection();
+                    
+                    // Insert the emoji
+                    document.execCommand('insertText', false, emoji);
+                    
+                    // Apply bold formatting to the inserted emoji
+                    document.execCommand('bold', false, null);
+                    
+                    // Update the hidden textarea
+                    updateHiddenTextarea();
+                    
+                    // Save selection after emoji insertion
+                    saveSelection();
+                    
+                    // Remove the emoji panel
+                    document.body.removeChild(emojiPanel);
+                };
+                emojiPanel.appendChild(emojiButton);
+            });
+            
+            document.body.appendChild(emojiPanel);
+            
+            // Position the panel
+            const button = event.target.closest('button');
+            const rect = button.getBoundingClientRect();
+            emojiPanel.style.top = (rect.bottom + 5) + 'px';
+            emojiPanel.style.left = rect.left + 'px';
+            
+            // Close when clicking outside
+            document.addEventListener('click', function closeEmojiPanel(e) {
+                if (!emojiPanel.contains(e.target) && e.target !== button) {
+                    if (document.body.contains(emojiPanel)) {
+                        document.body.removeChild(emojiPanel);
+                    }
+                    document.removeEventListener('click', closeEmojiPanel);
+                }
+            });
+        }
+        
+        // Initialize the form state with enhanced events
+        document.addEventListener('DOMContentLoaded', function () {
+            toggleEmailInput();
+            
+            // Initialize rich text editor with selection tracking
+            const editor = document.getElementById('richTextEditor');
+            
+            editor.addEventListener('input', updateHiddenTextarea);
+            editor.addEventListener('click', saveSelection);
+            editor.addEventListener('keyup', saveSelection);
+            
+            // Save selection when user interacts with the editor
+            editor.addEventListener('mouseup', saveSelection);
+            editor.addEventListener('keydown', function(e) {
+                // Minor delay to ensure selection is updated
+                setTimeout(saveSelection, 10);
+            });
+            
+            // Set up color palette toggle
+            document.getElementById('colorButton').addEventListener('click', function(e) {
+                e.stopPropagation();
+                const colorPalette = document.getElementById('colorPalette');
+                colorPalette.style.display = colorPalette.style.display === 'flex' ? 'none' : 'flex';
+                
+                // Save the current selection before opening the palette
+                saveSelection();
+            });
+            
+            // Hide color palette when clicking outside
+            document.addEventListener('click', function(e) {
+                const colorPalette = document.getElementById('colorPalette');
+                const colorButton = document.getElementById('colorButton');
+                if (!colorPalette.contains(e.target) && e.target !== colorButton) {
+                    colorPalette.style.display = 'none';
+                }
+            });
+            
+            // Make the color options work with a direct click
+            document.querySelectorAll('.color-option').forEach(function(colorOption) {
+                colorOption.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const color = this.style.backgroundColor;
+                    applyTextColor(color);
+                });
+            });
+        });
+        
+        // Update hidden textarea before form submission
+        document.getElementById('emailForm').addEventListener('submit', function() {
+            updateHiddenTextarea();
+        });
+    </script>
+</body>
+</html>
+
+\\submit

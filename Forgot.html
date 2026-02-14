@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password - GMAIL</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4285F4;
+            --accent-color: #34A853;
+            --danger-color: #EA4335;
+            --warning-color: #FBBC05;
+            --dark-gray: #5F6368;
+            --medium-gray: #80868B;
+            --light-gray: #DADCE0;
+            --lighter-gray: #F1F3F4;
+            --white: #FFFFFF;
+            --black: #000000;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        
+        .forgot-password-container {
+            background-color: var(--white);
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .logo {
+            width: 100px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 24px;
+            color: var(--dark-gray);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: var(--medium-gray);
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .recovery-options {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        .option-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--light-gray);
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            color: var(--medium-gray);
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .tab.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark-gray);
+            font-size: 14px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--light-gray);
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        
+        input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.2);
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #3367d6;
+        }
+        
+        .btn-secondary {
+            background-color: var(--lighter-gray);
+            color: var(--dark-gray);
+            margin-top: 10px;
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--light-gray);
+        }
+        
+        .back-to-login {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        .back-to-login a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .otp-container {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .otp-inputs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .otp-input {
+            width: 40px;
+            height: 40px;
+            text-align: center;
+            font-size: 18px;
+            border: 1px solid var(--light-gray);
+            border-radius: 4px;
+        }
+        
+        .resend-otp {
+            font-size: 13px;
+            color: var(--medium-gray);
+        }
+        
+        .resend-otp a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .error-message {
+            color: var(--danger-color);
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .success-message {
+            color: var(--accent-color);
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        @media (max-width: 480px) {
+            .forgot-password-container {
+                padding: 20px;
+                margin: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="forgot-password-container">
+        <img src="bulk email logo.png" alt="Gmail Logo" class="logo">
+        <h1>Find your email or phone</h1>
+        <p class="subtitle">Enter your recovery email or phone number to reset your password</p>
+        
+        <div class="option-tabs">
+            <div class="tab active" id="emailTab">Email</div>
+            <div class="tab" id="phoneTab">Phone</div>
+        </div>
+        
+        <div class="recovery-options">
+            <div id="emailOption">
+                <div class="form-group">
+                    <label for="recoveryEmail">Recovery email</label>
+                    <input type="email" id="recoveryEmail" placeholder="Enter your recovery email address">
+                    <div class="error-message" id="emailError">Please enter a valid email address</div>
+                    <div class="success-message" id="emailSuccess">OTP sent successfully to your email</div>
+                </div>
+            </div>
+            
+            <div id="phoneOption" style="display: none;">
+                <div class="form-group">
+                    <label for="recoveryPhone">Phone number</label>
+                    <input type="tel" id="recoveryPhone" placeholder="Enter your phone number">
+                    <div class="error-message" id="phoneError">Please enter a valid phone number</div>
+                </div>
+            </div>
+            
+            <div class="otp-container" id="otpContainer">
+                <p>We sent a 6-digit code to <span id="otpDestination"></span></p>
+                <div class="otp-inputs">
+                    <input type="text" class="otp-input" maxlength="1" pattern="\d*">
+                    <input type="text" class="otp-input" maxlength="1" pattern="\d*">
+                    <input type="text" class="otp-input" maxlength="1" pattern="\d*">
+                    <input type="text" class="otp-input" maxlength="1" pattern="\d*">
+                    <input type="text" class="otp-input" maxlength="1" pattern="\d*">
+                    <input type="text" class="otp-input" maxlength="1" pattern="\d*">
+                </div>
+                <p class="resend-otp">Didn't receive code? <a href="#" id="resendOtp">Resend</a></p>
+                <div class="error-message" id="otpError">Invalid verification code</div>
+            </div>
+            
+            <button class="btn btn-primary" id="continueBtn">Continue</button>
+            <button class="btn btn-primary" id="verifyBtn" style="display: none;">Verify</button>
+        </div>
+        
+        <div class="back-to-login">
+            <a href="index1.html"><i class="fas fa-arrow-left"></i> Back to login</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const emailTab = document.getElementById('emailTab');
+            const phoneTab = document.getElementById('phoneTab');
+            const emailOption = document.getElementById('emailOption');
+            const phoneOption = document.getElementById('phoneOption');
+            const recoveryEmail = document.getElementById('recoveryEmail');
+            const recoveryPhone = document.getElementById('recoveryPhone');
+            const continueBtn = document.getElementById('continueBtn');
+            const verifyBtn = document.getElementById('verifyBtn');
+            const otpContainer = document.getElementById('otpContainer');
+            const otpDestination = document.getElementById('otpDestination');
+            const emailError = document.getElementById('emailError');
+            const phoneError = document.getElementById('phoneError');
+            const otpError = document.getElementById('otpError');
+            const emailSuccess = document.getElementById('emailSuccess');
+            const otpInputs = document.querySelectorAll('.otp-input');
+            const resendOtp = document.getElementById('resendOtp');
+            
+            let recoveryMethod = 'email';
+            let otp = ''; // This would be generated server-side in a real app
+            let userEmail = ''; // Store the user's email for the reset password page
+            
+            // Switch between email and phone tabs
+            emailTab.addEventListener('click', function() {
+                emailTab.classList.add('active');
+                phoneTab.classList.remove('active');
+                emailOption.style.display = 'block';
+                phoneOption.style.display = 'none';
+                recoveryMethod = 'email';
+                resetForm();
+            });
+            
+            phoneTab.addEventListener('click', function() {
+                phoneTab.classList.add('active');
+                emailTab.classList.remove('active');
+                phoneOption.style.display = 'block';
+                emailOption.style.display = 'none';
+                recoveryMethod = 'phone';
+                resetForm();
+            });
+            
+            // Continue button click handler
+            continueBtn.addEventListener('click', function() {
+                if (recoveryMethod === 'email') {
+                    if (validateEmail(recoveryEmail.value)) {
+                        userEmail = recoveryEmail.value;
+                        // Simulate sending OTP to email
+                        sendOTPToEmail(recoveryEmail.value);
+                    } else {
+                        showError(emailError);
+                    }
+                } else {
+                    if (validatePhone(recoveryPhone.value)) {
+                        // In a real app, this would send an OTP to the phone
+                        otp = generateOTP();
+                        console.log('OTP sent to phone:', otp); // For demo purposes
+                        showOTPScreen(recoveryPhone.value);
+                    } else {
+                        showError(phoneError);
+                    }
+                }
+            });
+            
+            // Verify button click handler
+            // Verify button click handler
+// Verify button click handler
+verifyBtn.addEventListener('click', function() {
+    const enteredOtp = Array.from(otpInputs).map(input => input.value).join('');
+    
+    if (enteredOtp === otp) {
+        // Show success popup
+        alert('You have been verified! Redirecting to password reset page...');
+        
+        // Store the email temporarily for reset.html to use
+        sessionStorage.setItem('resetEmail', userEmail);
+        
+        // Redirect to reset-password.html after 3 seconds
+        setTimeout(() => {
+            window.location.href = 'reset.html';
+        }, 3000);
+    } else {
+        showError(otpError);
+    }
+});
+            
+            // Resend OTP handler
+            resendOtp.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (recoveryMethod === 'email') {
+                    sendOTPToEmail(userEmail);
+                } else {
+                    otp = generateOTP();
+                    console.log('New OTP sent to phone:', otp); // For demo purposes
+                    alert('New OTP has been sent to your phone!');
+                }
+                resetOTPInputs();
+            });
+            
+            // OTP input handling
+            otpInputs.forEach((input, index) => {
+                input.addEventListener('input', function() {
+                    if (this.value.length === 1) {
+                        if (index < otpInputs.length - 1) {
+                            otpInputs[index + 1].focus();
+                        } else {
+                            this.blur();
+                        }
+                    }
+                });
+                
+                input.addEventListener('keydown', function(e) {
+                    if (e.key === 'Backspace' && this.value.length === 0 && index > 0) {
+                        otpInputs[index - 1].focus();
+                    }
+                });
+            });
+            
+            // Function to simulate sending OTP to email
+            function sendOTPToEmail(email) {
+                // In a real application, you would make an API call to your backend
+                // which would then send the actual email to the user
+                
+                // For demonstration purposes, we'll simulate this with a timeout
+                showSuccess(emailSuccess);
+                continueBtn.disabled = true;
+                continueBtn.textContent = 'Sending OTP...';
+                
+                setTimeout(() => {
+                    otp = generateOTP();
+                    console.log(`OTP sent to ${email}: ${otp}`); // For demo purposes
+                    showOTPScreen(email);
+                    continueBtn.disabled = false;
+                }, 1500);
+            }
+            
+            // Validation functions
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+            
+            function validatePhone(phone) {
+                // Simple validation - in real app you'd use a proper phone validation library
+                return phone.length >= 10 && /^\d+$/.test(phone);
+            }
+            
+            // Generate random 6-digit OTP
+            function generateOTP() {
+                return Math.floor(100000 + Math.random() * 900000).toString();
+            }
+            
+            // Show OTP verification screen
+            function showOTPScreen(destination) {
+                otpDestination.textContent = recoveryMethod === 'email' ? destination : 'phone number ending with ' + destination.slice(-4);
+                continueBtn.style.display = 'none';
+                verifyBtn.style.display = 'block';
+                otpContainer.style.display = 'block';
+                resetOTPInputs();
+                otpInputs[0].focus();
+            }
+            
+            // Reset OTP input fields
+            function resetOTPInputs() {
+                otpInputs.forEach(input => {
+                    input.value = '';
+                });
+                hideError(otpError);
+            }
+            
+            // Reset form to initial state
+            function resetForm() {
+                recoveryEmail.value = '';
+                recoveryPhone.value = '';
+                hideError(emailError);
+                hideError(phoneError);
+                hideError(otpError);
+                hideSuccess(emailSuccess);
+                continueBtn.style.display = 'block';
+                continueBtn.textContent = 'Continue';
+                continueBtn.disabled = false;
+                verifyBtn.style.display = 'none';
+                otpContainer.style.display = 'none';
+            }
+            
+            // Helper functions for showing/hiding messages
+            function showError(element) {
+                element.style.display = 'block';
+            }
+            
+            function hideError(element) {
+                element.style.display = 'none';
+            }
+            
+            function showSuccess(element) {
+                element.style.display = 'block';
+                setTimeout(() => {
+                    element.style.display = 'none';
+                }, 3000);
+            }
+            
+            function hideSuccess(element) {
+                element.style.display = 'none';
+            }
+            
+            // Real-time validation
+            recoveryEmail.addEventListener('input', function() {
+                hideError(emailError);
+            });
+            
+            recoveryPhone.addEventListener('input', function() {
+                hideError(phoneError);
+            });
+        });
+    </script>
+</body>
+</html> 
